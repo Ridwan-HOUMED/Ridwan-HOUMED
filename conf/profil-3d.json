@@ -1,0 +1,21 @@
+[
+  {
+    "type": "normal",
+    "fileName": "legoff-3d.svg",
+    "backgroundColor": "#0D1117",
+    "foregroundColor": "#C9D1D9",
+    "strongColor": "#FFFFFF",
+    "weakColor": "#8B949E",
+    "radarColor": "#007486",
+    "growingAnimation": false,
+    "contribColors": ["#161B22", "#00404A", "#005A66", "#007486", "#1FA3B8"],
+    "l10n": {
+      "commit": "Commits",
+      "repo": "Dépôts",
+      "review": "Revues",
+      "pullreq": "Pull requests",
+      "issue": "Tickets",
+      "contrib": "contributions"
+    }
+  }
+]
