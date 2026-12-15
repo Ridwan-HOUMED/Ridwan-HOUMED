@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# Une seule exécution à la fois : si une nouvelle démarre, l'ancienne est annulée
+concurrency:
+  group: graphiques-profil
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,17 +27,20 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: conf/profil-3d.json
 
-      # Serpent : mêmes 5 couleurs que le graphique 3D
+      # Serpent : mêmes couleurs que le graphique 3D
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake.svg?color_snake=#B71823&color_dots=#161B22,#00404A,#005A66,#007486,#1FA3B8
 
-      # Enregistre les images générées
+      # Enregistre les images : récupère d'abord les derniers commits, puis pousse
       - name: Commit & push
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A .
-          if git commit -m "MAJ graphiques"; then git push; fi
+          if git commit -m "MAJ graphiques"; then
+            git pull --rebase origin main   # rejoue notre commit par-dessus les changements distants
+            git push
+          fi
