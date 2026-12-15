@@ -1,35 +1,35 @@
-# Génère chaque jour les graphiques du profil et les enregistre dans le dépôt
+# Génère chaque jour les graphiques du profil aux couleurs Le Goff
 name: Graphiques du profil
 
 on:
   schedule:
-    - cron: "0 5 * * *"   # tous les jours à 5h UTC (6h à Paris l'hiver)
-  workflow_dispatch:       # permet de le lancer à la main depuis l'onglet Actions
+    - cron: "0 5 * * *"   # tous les jours à 6h (heure de Paris, en hiver)
+  workflow_dispatch:       # lancement manuel depuis l'onglet Actions
 
 permissions:
-  contents: write          # autorise le workflow à enregistrer les SVG dans le dépôt
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # 1. Récupère le contenu du dépôt
       - uses: actions/checkout@v5
 
-      # 2. Graphiques 3D et mur de blocs -> dossier profile-3d-contrib/
+      # Graphique 3D personnalisé (couleurs lues dans conf/profil-3d.json)
       - uses: yoshi389111/github-profile-3d-contrib@latest
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # token automatique, rien à créer
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: conf/profil-3d.json
 
-      # 3. Serpent (thème sombre, serpent bleu sarcelle) -> dist/snake.svg
+      # Serpent : mêmes 5 couleurs que le graphique 3D
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?palette=github-dark&color_snake=#007486
+            dist/snake.svg?color_snake=#B71823&color_dots=#161B22,#00404A,#005A66,#007486,#1FA3B8
 
-      # 4. Enregistre les fichiers générés (seulement s'il y a un changement)
+      # Enregistre les images générées
       - name: Commit & push
         run: |
           git config user.name github-actions
