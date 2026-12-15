@@ -16,7 +16,7 @@
 <img src="./dist/snake.svg" alt="Snake" width="100%" />
 
 ### 📬 Contact
-<a href="mailto:<TON_MAIL_LEGOFF>">
+<a href="mailto:<ridwan.houmed@legoff-transports.fr>">
   <img src="https://img.shields.io/badge/Me%20contacter-007486?style=for-the-badge&logo=microsoftoutlook&logoColor=white" alt="Mail" />
 </a>
 
